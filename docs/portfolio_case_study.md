@@ -2,7 +2,7 @@
 
 *An agent-assisted data pipeline for evaluating UK job advertisements sourced from Adzuna.*
 
-**Status:** Working manuscript — Lesson 45 public synthetic demonstration reviewed; publication requirements remain open
+**Status:** Working manuscript — Lesson 46 interactive presentation reviewed; publication requirements remain open
 **Target publication:** 15 December 2026
 
 ## 1. Introduction
@@ -232,6 +232,59 @@ The remaining milestones are the clarification decision, review of source-derive
 material and attribution, a public reader walkthrough and final publication checks.
 The 15 December 2026 target and existing Definition of Done remain unchanged;
 the synthetic demonstration does not settle public access to empirical evidence.
+
+### Interactive presentation — Lesson 46
+
+An optional Plotly layer consumes the existing synthetic report CSVs without
+rerunning the analytical pipeline. From the repository root:
+
+```bash
+.venv/bin/python -m pip install -e ".[visualisation]"
+.venv/bin/python -m examples.run_offline_demo
+.venv/bin/python -m examples.run_visualisation_demo
+```
+
+Installation may need internet access; neither demo requires API credentials or
+private inputs. Core installation remains independent of Plotly. The resulting
+three HTML files in `data/processed/public_demo/visualisations/` embed JavaScript
+for offline viewing:
+
+- Processing outcomes: four processed, one classification review and one failure,
+  each measured against six source advertisements.
+- Analytical eligibility: four approved roles and one verified annual salary,
+  each measured independently against the same six advertisements.
+- Verified annual salary coverage by role: one of four data-engineering records
+  has verified annual salary; the other three do not.
+
+Role and salary eligibility are not a funnel. Verified salaries outside approved
+role groups remain in overall eligibility but are excluded from grouped coverage.
+The reader reconciles their union to the processed count using grouped salaries
+as the overlap. Undefined empty-population percentages display as `N/A`; actual
+zero coverage remains 0%. Titles, source annotations and hovers retain provenance
+labels, counts and denominators. These are synthetic demonstrations, not new
+empirical findings or measured LLM accuracy.
+
+Stable IDs and embedded JavaScript yield byte-identical repeated HTML exports
+within an unchanged dependency environment. Source CSVs are preserved. HTML files
+overwrite existing outputs; publication of multiple files is not transactional.
+Responsive mode is enabled, but mobile rendering needs further validation. The
+[README](../README.md#lesson-46--interactive-visualisations) documents execution,
+validation and limitations.
+
+### Forthcoming article design
+
+Interactive figures should appear within the article, rather than in standalone
+appendices. Publication work must address responsive desktop, tablet and mobile
+layouts plus light, dark and system themes. Write the Executive Summary only after
+findings and publication constraints are finalised. An optional technical deep
+dive should provide progressive disclosure through execution walkthroughs and
+source-code references. These design decisions are recorded, not implemented in
+Lesson 46.
+
+**Evidence first. Narrative second. Visualisation third.** The system's purpose is
+to establish which findings are supported by available evidence, not to produce
+compelling findings. Adzuna redistribution clearance remains outstanding; public
+demonstrations remain synthetic. The 15 December 2026 target is unchanged.
 
 ### Supporting evidence
 

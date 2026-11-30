@@ -8,6 +8,11 @@ dependencies = [
     "requests>=2.32,<3"
 ]
 
+[project.optional-dependencies]
+visualisation = [
+    "plotly>=6,<7"
+]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

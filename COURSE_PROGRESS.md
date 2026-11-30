@@ -1,7 +1,7 @@
 # UK Job Market Agents — Course Progress
 
 **Status:** Active
-**Last updated:** 27 November 2026
+**Last updated:** 30 November 2026
 **Repository:** `uk-job-market-agents`
 **Purpose:** A practical, test-driven Python course for building AI-assisted analysis of UK job advertisements, with a focus on data engineering, data science, data analytics and analytics engineering.
 
@@ -1731,6 +1731,51 @@ links, and complete publication checks under the unchanged Definition of Done an
 **15 December 2026** target. Four-report publication is still non-atomic. No website
 or Observatory functionality was implemented. See the
 [README demo and governance instructions](README.md#lesson-45--public-synthetic-evidence-and-reproducibility).
+
+### Lesson 46 — Interactive Visualisations
+
+Reviewed the optional Plotly extra, CI installation, all untracked visualisation
+modules, runner and 47 initial tests. The presentation layer consumes production
+CSV contracts without rerunning analytics or changing eligibility policies.
+
+- Added a missing cross-report union check: role eligible plus salary eligible
+  minus grouped salaries cannot exceed the processed population. Independent
+  salary eligibility outside role groups remains valid.
+- Enabled strict CSV quote parsing. Added preflight protection against output
+  symlink/hardlink aliases to source CSVs or another HTML output before writes.
+  Six focused review cases cover these genuine gaps without classifier changes.
+- Confirmed source-population denominators for processing and eligibility figures,
+  within-role denominators for annual salary coverage, and `N/A` for undefined
+  empty-population rates. No approved roles produces an explicit empty state.
+- Confirmed core imports without Plotly. CI installs `.[visualisation]`. The
+  synthetic report runner followed by the visualisation runner produces standalone
+  HTML with embedded JavaScript and stable IDs; no inference or private inputs
+  are needed. Commands and figure semantics are in the
+  [README](README.md#lesson-46--interactive-visualisations).
+
+**Validation (30 November 2026):** **53 focused passed in 1.02s**; full
+credential-free suite **518 passed, 2 credential-gated skips, 1 known work-pattern
+XFAIL in 1.44s** (521 collected). `pip check` passed. All three HTML exports were
+byte-identical across repeated offline generation with network blocked; source
+CSV bytes were unchanged. Tracked and untracked whitespace checks passed. CSVs and
+HTML remain excluded under `data/processed/`.
+
+**Residual limits:** reproducibility assumes unchanged dependencies. Existing HTML
+outputs are overwritten, multi-file publication is not transactional, and concurrent
+filesystem mutation is not coordinated. Responsive mobile rendering needs further
+validation. Figures validate/report supplied counts, not empirical authenticity
+or independently measured LLM accuracy. Adzuna clearance remains outstanding and
+public examples continue to use original synthetic inputs.
+
+**Publication decisions recorded, not implemented:** embed figures in the article;
+validate desktop/tablet/mobile layouts; support light/dark/system themes; write the
+Executive Summary after findings and constraints are final; offer progressive
+disclosure via an optional technical deep dive with execution and code references.
+Evidence first, narrative second, visualisation third: establish what evidence
+supports rather than seek compelling findings. Preserve the **15 December 2026**
+target and Definition of Done. Next address publication clearance/content review
+and reader-facing layout validation; no website or Observatory development was
+undertaken in this lesson.
 
 ## Definition of Done — First Portfolio Release
 

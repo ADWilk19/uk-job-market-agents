@@ -1759,6 +1759,79 @@ links and publication checks for **15 December 2026**. The existing
 is unchanged; synthetic reproduction alone does not close the empirical access
 requirement. No website or Observatory implementation is included in this lesson.
 
+## Lesson 46 — Interactive visualisations
+
+The optional presentation layer reads existing analytical CSVs and creates three
+Plotly Graph Objects figures. It does not rerun classification, verification or
+the analytical pipeline. Install the extra and run from the repository root:
+
+```bash
+.venv/bin/python -m pip install -e ".[visualisation]"
+# Generate the six original synthetic scenarios' reports first.
+env -u OPENAI_API_KEY -u OPENAI_ADMIN_KEY -u ADZUNA_APP_ID -u ADZUNA_APP_KEY .venv/bin/python -m examples.run_offline_demo
+# Consume those CSVs without rerunning analytics.
+env -u OPENAI_API_KEY -u OPENAI_ADMIN_KEY -u ADZUNA_APP_ID -u ADZUNA_APP_KEY .venv/bin/python -m examples.run_visualisation_demo
+```
+
+Installation may need internet access; report and HTML generation need no API
+credentials or network. Core installation (`pip install -e .`) remains independent
+of Plotly. CI installs the `visualisation` extra to run its tests.
+
+Open the generated files under `data/processed/public_demo/visualisations/`:
+
+| Figure / HTML file | Counts and denominator in the synthetic demo |
+| --- | --- |
+| Processing outcomes / `processing_outcomes.html` | 4 processed, 1 classification review, 1 failed; each share uses all 6 source advertisements |
+| Analytical eligibility / `analytical_eligibility.html` | 6 source, 4 role eligible, 1 annual salary eligible; each share uses all 6 |
+| Annual salary coverage by role / `role_salary_coverage.html` | Data engineering: 1 with and 3 without verified annual salary; coverage is 1/4 within the approved role group |
+
+Titles identify the supplied dataset label, source annotations identify the CSV,
+and hover labels preserve counts and denominators. Role and salary eligibility
+are independent populations, not successive funnel stages. Salaries outside
+approved role groups remain in overall salary eligibility but are absent from the
+group chart. Empty populations display undefined percentages as `N/A`; zero
+coverage in a non-empty population is 0%. With no groups, the role figure shows
+an explicit empty-state message.
+
+Readers enforce column schemas, row shapes, counts, rates and report reconciliation.
+The grouped salary count is the intersection of role and salary eligibility:
+`role eligible + salary eligible - grouped salaries` must not exceed processed
+records. This preserves valid ungrouped salaries while rejecting impossible unions.
+These checks validate report consistency, not source authenticity or LLM accuracy.
+
+HTML embeds Plotly JavaScript with stable figure IDs and needs no CDN script.
+Repeated exports are byte-identical within an unchanged dependency environment;
+Plotly upgrades may change bytes. CSV inputs remain untouched. Export preflights
+output aliases (including symlinks/hardlinks) against source reports and other
+outputs. Existing HTML files are overwritten; multi-file publication is not
+transactional. Concurrent filesystem changes are not coordinated. Each HTML embeds
+its own JavaScript bundle, so outputs are relatively large. Responsive mode is
+configured, but mobile rendering still requires validation.
+
+**Validation (30 November 2026):** **53 focused passed**; full credential-free
+suite **518 passed, 2 credential-gated skips, 1 known XFAIL**. Six additional review
+cases cover union boundaries, malformed quoting and output aliases. `pip check`
+passed. Offline generation with network blocked produced three byte-identical
+repeat exports and preserved all source CSV bytes. Core imports succeeded with
+Plotly imports blocked. Tracked/untracked whitespace checks passed; generated CSV
+and HTML files remain ignored under `data/processed/`.
+
+### Publication decisions — deferred implementation
+
+Embed interactive figures in the article, with responsive desktop, tablet and
+mobile layouts and light/dark/system themes. Write the Executive Summary after
+findings and publication constraints are finalised. Offer an optional technical
+deep dive for progressive disclosure, including execution walkthroughs and
+source-code references. These are publication requirements, not features
+implemented by this lesson's standalone HTML files.
+
+**Evidence first. Narrative second. Visualisation third.** The purpose is to
+establish which findings the available evidence supports, not to manufacture
+compelling findings. Public demonstration inputs remain synthetic; Adzuna
+redistribution clearance is outstanding. The **15 December 2026** target and
+existing Definition of Done remain unchanged; website implementation and the
+Observatory backlog remain outside this lesson.
+
 ## Current Limitations
 
 - Batch processing is sequential, without concurrency, application-level retries or
