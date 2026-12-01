@@ -2,7 +2,7 @@
 
 *An agent-assisted data pipeline for evaluating UK job advertisements sourced from Adzuna.*
 
-**Status:** Working manuscript — Lesson 46 interactive presentation reviewed; publication requirements remain open
+**Status:** Working manuscript — Lesson 47 technical walkthrough reviewed; publication requirements remain open
 **Target publication:** 15 December 2026
 
 ## 1. Introduction
@@ -285,6 +285,42 @@ Lesson 46.
 to establish which findings are supported by available evidence, not to produce
 compelling findings. Adzuna redistribution clearance remains outstanding; public
 demonstrations remain synthetic. The 15 December 2026 target is unchanged.
+
+### Technical execution walkthrough — Lesson 47
+
+[Notebook 04](../notebooks/04_technical_execution_trace.ipynb) provides the optional
+technical deep dive through five architectural diagrams and a controlled experiment
+using the same six original synthetic advertisements. Production processing and
+analytical contracts run unchanged; injected interpretation functions record each
+invocation before returning a controlled response or raising the planned exception.
+
+The trace shows six classification invocations, including one failure, and three
+salary extraction invocations: nine attempts, not nine successful completions.
+Four advertisements process, one requires classification review and one fails.
+Role eligibility is 4/6 (66.7%), annual salary eligibility 1/6 (16.7%), and within-role
+salary coverage 1/4 (25.0%). The verified daily rate is not annual suitable; salary
+review for the ambiguous period does not remove its approved role. Moving the
+failing advertisement first preserves per-ID outcomes and the report for this
+controlled reordering.
+
+Independent role and salary selection is an architectural property; this synthetic
+population does not contain verified salaries outside approved roles. The experiment
+establishes neither live LLM accuracy nor general production costs, latency or
+failure tolerance. A processing status alone does not determine analytical eligibility.
+
+Install the optional Python wrapper with `pip install -e ".[documentation]"` and
+install system Graphviz separately so `dot -V` works on the kernel PATH. The
+[README setup instructions](../README.md#lesson-47--technical-execution-walkthrough)
+cover macOS, Windows and Linux plus notebook dependencies. Fresh-kernel execution
+requires no API credentials. The final cell exports all five SVGs to
+`data/processed/lesson47/diagrams/`; reuse captions and accessible descriptions when
+embedding them later. SVG layout can vary by platform, renderer and font. Labels,
+shapes and dark text carry meaning alongside the semantic colours; website theme
+and responsive accessibility validation remains publication work.
+
+The walkthrough is ready for editorial integration, while redistribution clearance
+and publication checks remain outstanding. No website implementation is included;
+the 15 December 2026 target is unchanged.
 
 ### Supporting evidence
 

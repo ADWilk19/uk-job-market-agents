@@ -1,7 +1,7 @@
 # UK Job Market Agents — Course Progress
 
 **Status:** Active
-**Last updated:** 30 November 2026
+**Last updated:** 1 December 2026
 **Repository:** `uk-job-market-agents`
 **Purpose:** A practical, test-driven Python course for building AI-assisted analysis of UK job advertisements, with a focus on data engineering, data science, data analytics and analytics engineering.
 
@@ -1776,6 +1776,49 @@ supports rather than seek compelling findings. Preserve the **15 December 2026**
 target and Definition of Done. Next address publication clearance/content review
 and reader-facing layout validation; no website or Observatory development was
 undertaken in this lesson.
+
+### Lesson 47 — Technical Execution Walkthrough
+
+Reviewed [Notebook 04](notebooks/04_technical_execution_trace.ipynb) and the optional
+`documentation` extra. Corrected the filename typo and a fresh-kernel failure caused
+by the undefined `outcome_population`. Retained every substantive original assertion,
+removed temporary source/debug inspection, consolidated imports from defining modules,
+and added explicit navigation anchors, consistent captions and readable tables with
+missing-value markers and GBP formatting.
+
+- Five Graphviz diagrams preserve the deterministic architecture. Added rules before
+  classification resolution and an initial remaining-input check for empty batches;
+  corrected approved populations to deterministic colours. Labels, shapes and dark
+  text supplement colour. No shared design-token abstraction or production changes.
+- Six synthetic inputs yield six classifier invocations (including one exception),
+  three salary invocations, four processed, one classification review and one failure.
+  Nine invocations are not nine successful agent completions. Role eligibility is
+  4/6, annual salary eligibility 1/6, within-role salary coverage 1/4.
+- Verified daily pay remains annual-ineligible; ambiguous salary review preserves
+  the approved role. Moving the failure first preserves individual outcomes and the
+  report for the tested ordering. These cases do not demonstrate verified salaries
+  outside approved roles and do not measure live LLM accuracy, cost or latency.
+- Documented macOS/Windows/Linux system Graphviz setup separately from its optional
+  Python wrapper. Exported and XML-validated all five SVGs to ignored
+  `data/processed/lesson47/diagrams/` for later article integration; cross-platform
+  byte identity is not required. Core runtime/regression tests do not require Graphviz.
+
+**Validation (1 December 2026):** notebook passed sequential fresh-kernel execution
+with API credentials unset and live-call guards. All original assertions remain,
+with added processing-count and rate checks. Full suite **518 passed, 2 skipped,
+1 known XFAIL in 1.68s**; `pip check` passed. Core imports worked with both optional
+diagram/figure packages blocked. Internal links and tracked/untracked whitespace
+checks passed; notebook outputs are cleared. Changes remain uncommitted.
+
+**Publication readiness and limits:** the walkthrough is ready for editorial and
+layout integration, not release sign-off. Validate accessible SVG embedding and
+responsive/theme presentation, complete the reader walkthrough and resolve source
+redistribution/attribution review. Adzuna clearance remains outstanding; examples
+are synthetic. Graphviz versions/fonts affect layout, one controlled exception and
+one reorder do not establish universal failure or order invariance. Keep the
+**15 December 2026** target and Definition of Done unchanged. No website or broader
+Observatory work was introduced. Setup and export instructions are in the
+[README](README.md#lesson-47--technical-execution-walkthrough).
 
 ## Definition of Done — First Portfolio Release
 
