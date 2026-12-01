@@ -1832,6 +1832,79 @@ redistribution clearance is outstanding. The **15 December 2026** target and
 existing Definition of Done remain unchanged; website implementation and the
 Observatory backlog remain outside this lesson.
 
+## Lesson 47 — Technical execution walkthrough
+
+[Notebook 04](notebooks/04_technical_execution_trace.ipynb) traces the six shared
+synthetic advertisements with controlled interpretation functions and production
+orchestration, verification and reporting. It records invocations before each
+controlled call, then inspects structured outcomes; this is a notebook experiment,
+not production runtime tracing or measured LLM accuracy.
+
+Six classification invocations (five successful responses and one exception) plus
+three salary extraction invocations yield **nine invocations**, four processed,
+one classification review and one failure. Role eligibility is **4/6 (66.7%)**,
+annual salary eligibility **1/6 (16.7%)**, and within-role salary coverage
+**1/4 (25.0%)**. The verified daily rate stays outside annual analysis. The
+ambiguous-period candidate requires salary review while its approved role remains.
+The excerpt, classification conflict and failed classification do not reach salary
+extraction. This conditional utilisation does not estimate production cost savings.
+
+Moving the failed advertisement first preserves per-ID outcomes and the analytical
+report for this tested reordering. The independent role/salary selectors share the
+source denominator, but these six cases contain no verified annual salary outside
+an approved role; the experiment does not demonstrate that possible population.
+
+### Notebook and Graphviz setup
+
+The Python wrapper is optional and separate from the system renderer:
+
+```bash
+.venv/bin/python -m pip install -e ".[documentation]" pandas jupyterlab ipykernel
+```
+
+Install the system Graphviz package, then verify `dot -V` in the same environment
+used to launch the kernel:
+
+- macOS with Homebrew: `brew install graphviz`.
+- Windows: use the installer from the [official Graphviz downloads](https://graphviz.org/download/), add its `bin` directory to `PATH`, and restart the terminal/Jupyter session.
+- Debian/Ubuntu Linux: `sudo apt install graphviz`; Fedora: `sudo dnf install graphviz`.
+
+The [Python Graphviz guide](https://graphviz.readthedocs.io/en/stable/manual.html#installation)
+explains the executable/PATH requirement. Dependency installation may require
+internet access; notebook execution uses no private inputs or API credentials.
+Launch Jupyter from the repository root or `notebooks/`, select the project kernel,
+and use **Restart Kernel and Run All Cells**. Clear outputs before saving to Git.
+Graphviz is unnecessary for core application execution or the existing regression
+suite; Plotly is also unnecessary for this notebook.
+
+Five labelled, captioned diagrams show the interpretation/validation boundary,
+single-advertisement orchestration, salary verification and annual suitability,
+independent analytical selection, and batch exception containment (including empty
+input). Blue denotes interpretation and green deterministic decisions; approved
+populations use green. Dark text, a white background, explicit labels, decision
+shapes and Yes/No edges avoid relying on colour alone. Website theme and responsive
+accessibility still require publication-stage validation.
+
+The final cell renders and validates five SVGs with `figure.pipe(format="svg")`,
+saving them under ignored `data/processed/lesson47/diagrams/`. These can later be
+embedded in the article with their captions and accessible descriptions. Matching
+filenames are overwritten. Layout and font differences across platforms/Graphviz
+versions are expected; cross-platform byte identity is not required.
+
+**Validation (1 December 2026):** fresh-kernel credential-free execution passed all
+original and added assertions and generated all five SVGs. Full regression:
+**518 passed, 2 credential-gated skips, 1 known XFAIL in 1.68s**. `pip check` passed;
+core imports worked with Graphviz and Plotly blocked. Navigation and tracked/new-file
+whitespace checks passed; notebook outputs are cleared. Review corrected an undefined
+outcome table, direct imports and the notebook filename, removed temporary inspection
+cells, and improved table formatting and diagram semantics without production changes.
+
+Publication remains targeted for **15 December 2026** under the unchanged
+Definition of Done. The technical deep dive is ready for editorial/layout integration,
+not a claim of completed publication. Adzuna redistribution remains unresolved;
+all walkthrough inputs are synthetic. Website implementation and design-token
+abstraction are deferred.
+
 ## Current Limitations
 
 - Batch processing is sequential, without concurrency, application-level retries or
